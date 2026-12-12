@@ -734,6 +734,18 @@ function backupApp(root){
  root.append(h('div',{class:'pad'},h('h3',{style:'margin:0'},'데이터 백업 및 복원'),info,h('div',{class:'row'},exportBtn,importBtn),status,caution,input));
 }
 addApp('backup',{name:'백업 및 복원',icon:icon('#6374c8','#4858a9','<path d="M24 10v18m-7-7 7 7 7-7M12 34v4h24v-4"/>'),w:440,h:360,make:backupApp});
+
+/* ---------- ChatGPT ---------- */
+function chatgptApp(root){
+ const launch=h('a',{class:'btn sel',href:'https://chatgpt.com/',target:'_blank',rel:'noopener noreferrer',style:'display:inline-flex;align-items:center;justify-content:center;text-decoration:none;height:42px'},'ChatGPT 열기 ↗');
+ root.append(h('div',{class:'pad'},
+  h('h3',{style:'margin:0;font-size:20px'},'ChatGPT'),
+  h('p',{style:'margin:0;color:var(--sub);font-size:13px;line-height:1.7'},'ChatGPT를 새 탭에서 엽니다. 모아 OS 안에서 AI 답변을 직접 연결하려면 별도의 안전한 서버가 필요합니다.'),
+  h('div',{class:'row'},launch),
+  h('small',{style:'color:var(--sub);line-height:1.6'},'이 앱은 ChatGPT 웹사이트 바로가기이며 API 키를 저장하지 않습니다.')
+ ));
+}
+addApp('chatgpt',{name:'ChatGPT',icon:icon('#20242d','#11151c','<path d="M24 11c-5-5-13-1-12 5-6 2-6 11 0 13 0 7 9 10 13 4 6 4 13-1 11-7 6-4 3-13-4-13-1-6-7-7-8-2Z"/><path d="m17 19 14 10m-14 0 14-10"/>'),w:420,h:260,make:chatgptApp});
 dock.insertBefore(allBtn,dock.querySelector('.sep'));dockState();
 </script>
 <style>
